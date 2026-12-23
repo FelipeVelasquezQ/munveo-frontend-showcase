@@ -19,7 +19,7 @@
 
 <a href="video/munveo-film.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/munveo-film-poster.jpg"><img src="images/munveo-film.webp" alt="From the Munveo film: the network cable is unplugged, and the app still answers with the document, the page and the passage highlighted"></picture></a>
 
-<sub>From the Munveo film. [Watch the full film, with sound](video/munveo-film.mp4). The film and all screenshots use the app's synthetic demo data. No real client files or people appear.</sub>
+<sub>From the Munveo film. [Download the full film](video/munveo-film.mp4?raw=true) (MP4, with sound). The film and all screenshots use the app's synthetic demo data. No real client files or people appear.</sub>
 
 > **The source code is private.** This repository shows what the web app does, how it is built and how its
 > quality is checked. A walkthrough is available on request.
