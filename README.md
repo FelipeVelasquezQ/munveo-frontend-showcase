@@ -13,13 +13,13 @@
 [![React 18](https://img.shields.io/badge/React-18-120D1E?logo=react)](https://react.dev)
 ![Accessibility: axe checked](https://img.shields.io/badge/a11y-axe%20checked-2E7D5B)
 
-[Backend showcase](https://github.com/FelipeVelasquezQ/munveo-backend-showcase) · [Releases](https://github.com/FelipeVelasquezQ/munveo-frontend-showcase/releases) · [felipevelasquez.dev](https://felipevelasquez.dev)
+[munveo.com](https://munveo.com) · [Backend showcase](https://github.com/FelipeVelasquezQ/munveo-backend-showcase) · [Releases](https://github.com/FelipeVelasquezQ/munveo-frontend-showcase/releases) · [felipevelasquez.dev](https://felipevelasquez.dev)
 
 </div>
 
-![A question answered with its citations and the evidence beside it](images/answer.png)
+<a href="video/munveo-film.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/munveo-film-poster.jpg"><img src="images/munveo-film.webp" alt="From the Munveo film: the network cable is unplugged, and the app still answers with the document, the page and the passage highlighted"></picture></a>
 
-<sub>All screenshots use the app's synthetic demo data. No real client files or people appear.</sub>
+<sub>From the Munveo film. [Watch the full film, with sound](video/munveo-film.mp4). The film and all screenshots use the app's synthetic demo data. No real client files or people appear.</sub>
 
 > **The source code is private.** This repository shows what the web app does, how it is built and how its
 > quality is checked. A walkthrough is available on request.
@@ -35,16 +35,20 @@ service.
 
 - 🔍 **Ask about their files** and get a short answer; each citation opens the file at the page and passage.
 - 📄 **Read a file with Munveo**: a summary, key facts marked on the page, and the dates it states.
-- 🗂️ **Organize files** in folders, with a Trash and Undo, and choose who can open each file.
+- 🗂️ **Organize files** in folders, with a Trash and Undo.
 - 📅 **Follow dates and obligations** the files state, on a timeline and a control board.
 - ⚙️ **Run the unit** from Settings: people and roles, storage, updates and diagnostics.
 
 ## 🖼️ Screens
 
+![A question answered with its citations and the evidence beside it](images/answer.png)
+
+**Answer.** A question answered, with its citations and the evidence beside it.
+
 | | |
 |---|---|
 | ![Munveo mode on a contract: facts marked on the page and a summary beside it](images/munveo-mode.png) | ![The explorer with a file's details open](images/explorer.png) |
-| **Munveo mode.** The facts a file states, marked on its pages. | **Explorer.** Folders, files and who can open them. |
+| **Munveo mode.** The facts a file states, marked on its pages. | **Explorer.** Folders and files, with a file's details open. |
 | ![The timeline of files per month](images/timeline.png) | ![The control board of dates and obligations](images/control.png) |
 | **Timeline.** Files by the date they carry. | **Control.** Dates and obligations the files state. |
 
@@ -60,7 +64,7 @@ flowchart LR
     Copy["Words<br/>(one copy file per feature)"]
     Tokens["Design tokens<br/>(colours, spacing, motion)"]
     API["API layer<br/>(the only code that sends requests)"]
-    Caps["Capabilities<br/>(a feature is shown only if the unit has it)"]
+    Caps["Capabilities<br/>(a feature the unit lacks<br/>shows inert or is hidden)"]
   end
   Unit["Munveo unit<br/>(in the office, offline)"]
   Fixtures["Synthetic fixtures<br/>(development and tests only)"]
@@ -94,7 +98,7 @@ These are rules in the codebase, each one enforced by a check:
 | Requests go through one API layer | A unit test fails on any request made elsewhere |
 | Every word on screen lives in the copy files | A unit test fails on interface text outside them |
 | Every colour comes from a design token | A unit test fails on a colour literal outside the tokens |
-| A feature the unit doesn't offer is hidden, not broken | Capability flags from the unit decide what is shown |
+| A feature the unit doesn't offer yet is never faked: it shows dashed and inert, marked "Not on this unit yet", and a few controls, such as the access selector, are hidden | Capability flags from the unit decide what is on; a missing or failed answer counts as off |
 | No external resources: no CDN, no remote fonts, no analytics | Fonts are self-hosted; the client log goes to the unit itself and keeps ids and codes only |
 | Accessible: keyboard, names, contrast, reduced motion | Automated axe checks on the main screens at four widths, on the light theme and under three accessibility media settings |
 
@@ -116,7 +120,8 @@ Playwright · axe-core · GitHub Actions
 ## 🚦 Project status
 
 In active development, one phase at a time. Each phase ships as its own pull request with its checks green.
-Features the unit does not offer yet stay hidden until it does.
+Some features are built and tested against the synthetic fixtures but stay off until the unit switches them on,
+such as folder editing with the Trash and Undo, and access levels per file.
 
 <details>
 <summary><strong>🤝 How this project is built</strong></summary>
