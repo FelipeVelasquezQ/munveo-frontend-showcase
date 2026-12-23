@@ -17,9 +17,9 @@
 
 </div>
 
-<a href="video/munveo-film.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/munveo-film-poster.jpg"><img src="images/munveo-film.webp" alt="From the Munveo film: the network cable is unplugged, and the app still answers with the document, the page and the passage highlighted"></picture></a>
+https://github.com/user-attachments/assets/9e408b64-a547-4f6c-9282-3cdedcd25b5f
 
-<sub>From the Munveo film. [Download the full film](video/munveo-film.mp4?raw=true) (MP4, with sound). The film and all screenshots use the app's synthetic demo data. No real client files or people appear.</sub>
+<p align="center"><sub>▶️ The Munveo film (41 s, with sound) · <a href="video/munveo-film.mp4?raw=true">download the MP4</a> · synthetic demo data</sub></p>
 
 > **The source code is private.** This repository shows what the web app does, how it is built and how its
 > quality is checked. A walkthrough is available on request.
@@ -35,11 +35,13 @@ service.
 
 - 🔍 **Ask about their files** and get a short answer; each citation opens the file at the page and passage.
 - 📄 **Read a file with Munveo**: a summary, key facts marked on the page, and the dates it states.
-- 🗂️ **Organize files** in folders, with a Trash and Undo.
+- 🗂️ **Browse files by folder** in the explorer. Folder editing, the Trash and Undo are built but stay off until they pass acceptance on a unit.
 - 📅 **Follow dates and obligations** the files state, on a timeline and a control board.
 - ⚙️ **Run the unit** from Settings: people and roles, storage, updates and diagnostics.
 
 ## 🖼️ Screens
+
+All screenshots use the app's synthetic demo data. No real client files or people appear.
 
 ![A question answered with its citations and the evidence beside it](images/answer.png)
 
@@ -120,7 +122,7 @@ Playwright · axe-core · GitHub Actions
 ## 🚦 Project status
 
 In active development, one phase at a time. Each phase ships as its own pull request with its checks green.
-Some features are built and tested against the synthetic fixtures but stay off until the unit switches them on,
+Some features are built and tested against the synthetic fixtures but stay off until they pass acceptance on a unit,
 such as folder editing with the Trash and Undo, and access levels per file.
 
 <details>
